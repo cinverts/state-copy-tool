@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        button {
+            width: 8em;
+            height: 4em;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <h3>Copy state name from state abbreviation to clipboard.</h3>
+    <label>
+        <input type="radio" name="status" value="str" >states_str
+    </label>
+    <label>
+        <input type="radio" name="status" value="upper" checked>states_upper
+    </label>
+    <br>
+    <button type="button" onclick="copytostate('Alabama', 'AL')">AL</button>
+    <button type="button" onclick="copytostate('Alaska', 'AK')">AK</button>
+    <button type="button" onclick="copytostate('American Samoa', 'AS')">AS</button>
+    <button type="button" onclick="copytostate('Arizona', 'AZ')">AZ</button>
+    <button type="button" onclick="copytostate('Arkansas', 'AR')">AR</button>
+    <button type="button" onclick="copytostate('California', 'CA')">CA</button>
+    <button type="button" onclick="copytostate('Colorado', 'CO')">CO</button>
+    <button type="button" onclick="copytostate('Connecticut', 'CT')">CT</button>
+    <button type="button" onclick="copytostate('Delaware', 'DE')">DE</button>
+    <button type="button" onclick="copytostate('District of Columbia', 'DC')">DC</button>
+    <button type="button" onclick="copytostate('Federated States of Micronesia', 'FM')">FM</button>
+    <button type="button" onclick="copytostate('Florida', 'FL')">FL</button>
+    <button type="button" onclick="copytostate('Georgia', 'GA')">GA</button>
+    <button type="button" onclick="copytostate('Guam', 'GU')">GU</button>
+    <button type="button" onclick="copytostate('Hawaii', 'HI')">HI</button>
+    <button type="button" onclick="copytostate('Idaho', 'ID')">ID</button>
+    <button type="button" onclick="copytostate('Illinois', 'IL')">IL</button>
+    <button type="button" onclick="copytostate('Indiana', 'IN')">IN</button>
+    <button type="button" onclick="copytostate('Iowa', 'IA')">IA</button>
+    <button type="button" onclick="copytostate('Kansas', 'KS')">KS</button>
+    <button type="button" onclick="copytostate('Kentucky', 'KY')">KY</button>
+    <button type="button" onclick="copytostate('Louisiana', 'LA')">LA</button>
+    <button type="button" onclick="copytostate('Maine', 'ME')">ME</button>
+    <button type="button" onclick="copytostate('Marshall Islands', 'MH')">MH</button>
+    <button type="button" onclick="copytostate('Maryland', 'MD')">MD</button>
+    <button type="button" onclick="copytostate('Massachusetts', 'MA')">MA</button>
+    <button type="button" onclick="copytostate('Michigan', 'MI')">MI</button>
+    <button type="button" onclick="copytostate('Minnesota', 'MN')">MN</button>
+    <button type="button" onclick="copytostate('Mississippi', 'MS')">MS</button>
+    <button type="button" onclick="copytostate('Missouri', 'MO')">MO</button>
+    <button type="button" onclick="copytostate('Montana', 'MT')">MT</button>
+    <button type="button" onclick="copytostate('Nebraska', 'NE')">NE</button>
+    <button type="button" onclick="copytostate('Nevada', 'NV')">NV</button>
+    <button type="button" onclick="copytostate('New Hampshire', 'NH')">NH</button>
+    <button type="button" onclick="copytostate('New Jersey', 'NJ')">NJ</button>
+    <button type="button" onclick="copytostate('New Mexico', 'NM')">NM</button>
+    <button type="button" onclick="copytostate('New York', 'NY')">NY</button>
+    <button type="button" onclick="copytostate('North Carolina', 'NC')">NC</button>
+    <button type="button" onclick="copytostate('North Dakota', 'ND')">ND</button>
+    <button type="button" onclick="copytostate('Northern Mariana Islands', 'MP')">MP</button>
+    <button type="button" onclick="copytostate('Ohio', 'OH')">OH</button>
+    <button type="button" onclick="copytostate('Oklahoma', 'OK')">OK</button>
+    <button type="button" onclick="copytostate('Oregon', 'OR')">OR</button>
+    <button type="button" onclick="copytostate('Palau', 'PW')">PW</button>
+    <button type="button" onclick="copytostate('Pennsylvania', 'PA')">PA</button>
+    <button type="button" onclick="copytostate('Puerto Rico', 'PR')">PR</button>
+    <button type="button" onclick="copytostate('Rhode Island', 'RI')">RI</button>
+    <button type="button" onclick="copytostate('South Carolina', 'SC')">SC</button>
+    <button type="button" onclick="copytostate('South Dakota', 'SD')">SD</button>
+    <button type="button" onclick="copytostate('Tennessee', 'TN')">TN</button>
+    <button type="button" onclick="copytostate('Texas', 'TX')">TX</button>
+    <button type="button" onclick="copytostate('Utah', 'UT')">UT</button>
+    <button type="button" onclick="copytostate('Vermont', 'VT')">VT</button>
+    <button type="button" onclick="copytostate('Virgin Islands', 'VI')">VI</button>
+    <button type="button" onclick="copytostate('Virginia', 'VA')">VA</button>
+    <button type="button" onclick="copytostate('Washington', 'WA')">WA</button>
+    <button type="button" onclick="copytostate('West Virginia', 'WV')">WV</button>
+    <button type="button" onclick="copytostate('Wisconsin', 'WI')">WI</button>
+    <button type="button" onclick="copytostate('Wyoming', 'WY')">WY</button>
+    <div>
+        <h4>Message:</h4>
+        <p class="message"></p>
+    </div>
+</body>
+<script>
+    const elements = document.querySelectorAll("input[name=\"status\"]");
+    function copytostate(states_str, states_abbr) {
+        let status = document.querySelector("p.message");
+        let state = "";
+        if(elements.item(0).checked) {
+            //console.log(elements.item(0).value);
+            state = states_str
+        }
+        else {
+            //console.log(elements.item(1).value);
+            state =  states_str.toUpperCase();
+        }
+        status.textContent = state + " has been copied!";
+        console.log(states_abbr + " has been clicked!");
+        navigator.clipboard.writeText(state)
+
+    }
+
+</script>
+
+</html>
