@@ -8,9 +8,7 @@
             width: 8em;
             height: 4em;
         }
-
     </style>
-
 </head>
 
 <body>
@@ -86,6 +84,7 @@
         <p class="message"></p>
     </div>
 </body>
+
 <script>
     const elements = document.querySelectorAll("input[name=\"status\"]");
     function copytostate(states_str, states_abbr) {
@@ -102,9 +101,7 @@
         status.textContent = state + " has been copied!";
         console.log(states_abbr + " has been clicked!");
         navigator.clipboard.writeText(state)
-
     }
-
 </script>
 
 </html>
